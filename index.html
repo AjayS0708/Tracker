@@ -1,0 +1,68 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Habit Tracker</h1>
+            <div class="date-selector">
+                <select id="monthSelect"></select>
+                <select id="yearSelect"></select>
+                <button id="resetMonthBtn">Reset Month</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="card" id="todayView">
+                <h2>Today</h2>
+                <div id="todayHabits"></div>
+            </section>
+
+            <section class="card" id="monthlyView">
+                <h2>Monthly View</h2>
+                <div class="table-container">
+                    <table id="monthTable"></table>
+                </div>
+            </section>
+
+            <section class="card" id="analytics">
+                <h2>Analytics</h2>
+                <div class="chart-container">
+                    <canvas id="dailyProgressChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="topHabitsChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card" id="manageHabits">
+                <h2>Manage Habits</h2>
+                <div class="add-habit">
+                    <input type="text" id="newHabitName" placeholder="Habit name" required>
+                    <input type="number" id="newHabitGoal" min="1" max="31" value="20" placeholder="Monthly goal">
+                    <button id="addHabitBtn">Add Habit</button>
+                </div>
+                <div id="habitsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Initialize charts after the page is fully loaded
+        window.addEventListener('load', function() {
+            initCharts();
+            // Give the browser a moment to render the page before initializing charts
+            setTimeout(init, 100);
+        });
+    </script>
+</body>
+</html>
